@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — হিসাবি</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { primary: { DEFAULT:'#1D9E75', light:'#E1F5EE', dark:'#0F6E56' }, expense:'#D85A30', income:'#1D9E75' } } }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', 'Hind Siliguri', sans-serif; }
+    .stat-card { background: white; border-radius: 16px; padding: 24px; border: 1px solid #f0f0f0; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .tab-btn.active { background: #1D9E75; color: white; }
+    .tab-btn { padding: 8px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s; color: #6b7280; }
+    .tab-btn:not(.active):hover { background: #E1F5EE; color: #1D9E75; }
+    tr:hover td { background: #f9fafb; }
+    .badge { padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .badge-green { background: #E1F5EE; color: #0F6E56; }
+    .badge-gray  { background: #f3f4f6; color: #6b7280; }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Login Gate -->
+  <div id="loginGate" class="min-h-screen flex items-center justify-center px-4">
+    <div class="bg-white rounded-3xl shadow-xl p-10 w-full max-w-sm text-center">
+      <div class="text-4xl font-bold text-primary mb-1">৳</div>
+      <h1 class="text-2xl font-bold text-gray-900 mb-1">হিসাবি Admin</h1>
+      <p class="text-gray-500 text-sm mb-8">Dashboard access করতে password দিন</p>
+      <input id="pwInput" type="password" placeholder="Admin Password"
+        class="w-full px-4 py-3 border border-gray-200 rounded-xl text-center text-lg focus:outline-none focus:border-primary mb-3"
+        onkeydown="if(event.key==='Enter') tryLogin()" />
+      <button onclick="tryLogin()" class="w-full bg-primary text-white font-bold py-3 rounded-xl hover:bg-primary-dark transition-colors">
+        লগইন করুন
+      </button>
+      <p id="loginErr" class="mt-3 text-sm text-red-500 hidden">ভুল password। আবার চেষ্টা করুন।</p>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboard" class="hidden">
+
+    <!-- Top bar -->
+    <header class="bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between sticky top-0 z-10">
+      <div class="flex items-center gap-3">
+        <span class="text-xl font-bold text-primary">৳</span>
+        <span class="font-bold text-gray-900">হিসাবি</span>
+        <span class="text-gray-300 mx-1">|</span>
+        <span class="text-gray-500 text-sm">Admin Dashboard</span>
+      </div>
+      <button onclick="logout()" class="text-sm text-gray-500 hover:text-red-500 transition-colors">লগআউট</button>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+
+      <!-- Stats cards -->
+      <div id="statsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="stat-card"><div class="text-3xl font-bold text-gray-900" id="st-users">—</div><div class="text-sm text-gray-500 mt-1">মোট ব্যবহারকারী</div></div>
+        <div class="stat-card"><div class="text-3xl font-bold text-primary" id="st-beta">—</div><div class="text-sm text-gray-500 mt-1">বেটা সাইনআপ</div></div>
+        <div class="stat-card"><div class="text-3xl font-bold text-gray-900" id="st-tx">—</div><div class="text-sm text-gray-500 mt-1">মোট লেনদেন</div></div>
+        <div class="stat-card"><div class="text-3xl font-bold text-income" id="st-new">—</div><div class="text-sm text-gray-500 mt-1">এই মাসে নতুন</div></div>
+      </div>
+
+      <!-- Income / Expense summary -->
+      <div class="grid grid-cols-2 gap-4 mb-8">
+        <div class="stat-card">
+          <div class="text-sm text-gray-500 mb-1">মোট আয় (সব সময়)</div>
+          <div class="text-2xl font-bold text-income" id="st-income">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="text-sm text-gray-500 mb-1">মোট খরচ (সব সময়)</div>
+          <div class="text-2xl font-bold text-expense" id="st-expense">—</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+        <div class="flex gap-2 p-4 border-b border-gray-100">
+          <button class="tab-btn active" onclick="switchTab('signups', this)">বেটা সাইনআপ</button>
+          <button class="tab-btn" onclick="switchTab('users', this)">অ্যাপ ব্যবহারকারী</button>
+        </div>
+
+        <!-- Beta Signups Tab -->
+        <div id="tab-signups" class="p-4">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-semibold text-gray-900">বেটা টেস্টার লিস্ট</h2>
+            <button onclick="exportCSV()" class="text-sm text-primary border border-primary px-3 py-1.5 rounded-lg hover:bg-primary-light transition-colors">
+              CSV Export
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="text-left text-gray-500 border-b border-gray-100">
+                  <th class="pb-3 pr-4">ইমেইল</th>
+                  <th class="pb-3 pr-4">নাম</th>
+                  <th class="pb-3 pr-4">তারিখ</th>
+                  <th class="pb-3 pr-4">Status</th>
+                  <th class="pb-3">Action</th>
+                </tr>
+              </thead>
+              <tbody id="signupsBody">
+                <tr><td colspan="5" class="py-8 text-center text-gray-400">লোড হচ্ছে...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Users Tab -->
+        <div id="tab-users" class="p-4 hidden">
+          <div class="flex items-center gap-3 mb-4">
+            <h2 class="font-semibold text-gray-900 flex-1">ব্যবহারকারী তালিকা</h2>
+            <input id="searchInput" type="text" placeholder="নাম বা ফোন নম্বর খুঁজুন..."
+              class="px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-primary w-64"
+              oninput="searchUsers(this.value)" />
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="text-left text-gray-500 border-b border-gray-100">
+                  <th class="pb-3 pr-4">নাম</th>
+                  <th class="pb-3 pr-4">ফোন</th>
+                  <th class="pb-3 pr-4">পেশা</th>
+                  <th class="pb-3 pr-4">এই মাসে আয়</th>
+                  <th class="pb-3 pr-4">এই মাসে খরচ</th>
+                  <th class="pb-3 pr-4">ব্যালেন্স</th>
+                  <th class="pb-3">লেনদেন</th>
+                </tr>
+              </thead>
+              <tbody id="usersBody">
+                <tr><td colspan="7" class="py-8 text-center text-gray-400">লোড হচ্ছে...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="usersPagination" class="flex justify-end gap-2 mt-4 text-sm"></div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let adminPw = '';
+    let signupsData = [];
+    let usersPage = 1;
+    let searchTimer;
+
+    function tryLogin() {
+      const pw = document.getElementById('pwInput').value;
+      if (!pw) return;
+      adminPw = pw;
+      loadDashboard();
+    }
+
+    async function loadDashboard() {
+      try {
+        const res  = await fetch('/api/admin/stats', { headers: { 'x-admin-password': adminPw } });
+        if (res.status === 401) {
+          document.getElementById('loginErr').classList.remove('hidden');
+          adminPw = '';
+          return;
+        }
+        const data = await res.json();
+        document.getElementById('loginGate').classList.add('hidden');
+        document.getElementById('dashboard').classList.remove('hidden');
+        document.getElementById('loginErr').classList.add('hidden');
+        renderStats(data);
+        loadSignups();
+        loadUsers(1);
+      } catch {
+        document.getElementById('loginErr').classList.remove('hidden');
+        document.getElementById('loginErr').textContent = 'সংযোগ সমস্যা। Server চলছে কিনা দেখুন।';
+      }
+    }
+
+    function renderStats(d) {
+      document.getElementById('st-users').textContent   = d.totalUsers.toLocaleString('en');
+      document.getElementById('st-beta').textContent    = `${d.betaApproved}/${d.betaTotal}`;
+      document.getElementById('st-tx').textContent      = d.totalTransactions.toLocaleString('en');
+      document.getElementById('st-new').textContent     = '+' + d.newUsersThisMonth;
+      document.getElementById('st-income').textContent  = '৳' + d.totalIncome.toLocaleString('en-BD');
+      document.getElementById('st-expense').textContent = '৳' + d.totalExpense.toLocaleString('en-BD');
+    }
+
+    async function loadSignups() {
+      const res  = await fetch('/api/admin/signups', { headers: { 'x-admin-password': adminPw } });
+      const data = await res.json();
+      signupsData = data.signups || [];
+      renderSignups();
+    }
+
+    function renderSignups() {
+      const tbody = document.getElementById('signupsBody');
+      if (!signupsData.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center text-gray-400">কোনো সাইনআপ নেই।</td></tr>';
+        return;
+      }
+      tbody.innerHTML = signupsData.map(s => `
+        <tr class="border-b border-gray-50">
+          <td class="py-3 pr-4 font-medium text-gray-900">${s.email}</td>
+          <td class="py-3 pr-4 text-gray-600">${s.name || '—'}</td>
+          <td class="py-3 pr-4 text-gray-500">${new Date(s.createdAt).toLocaleDateString('en-BD', {day:'numeric',month:'short',year:'numeric'})}</td>
+          <td class="py-3 pr-4">
+            <span class="badge ${s.approved ? 'badge-green' : 'badge-gray'}">${s.approved ? 'Approved' : 'Pending'}</span>
+          </td>
+          <td class="py-3">
+            <button onclick="approveSignup('${s._id}', ${s.approved})" class="text-xs text-primary hover:underline mr-3">
+              ${s.approved ? 'Unapprove' : 'Approve'}
+            </button>
+            <button onclick="deleteSignup('${s._id}')" class="text-xs text-red-400 hover:underline">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function approveSignup(id, currentApproved) {
+      await fetch(`/api/admin/signups/${id}/approve`, {
+        method: 'PATCH',
+        headers: { 'x-admin-password': adminPw, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ approved: !currentApproved }),
+      });
+      loadSignups();
+    }
+
+    async function deleteSignup(id) {
+      if (!confirm('এই সাইনআপ মুছে ফেলবেন?')) return;
+      await fetch(`/api/admin/signups/${id}`, { method: 'DELETE', headers: { 'x-admin-password': adminPw } });
+      loadSignups();
+    }
+
+    async function loadUsers(page, search = '') {
+      usersPage = page;
+      const params = new URLSearchParams({ page, limit: 20, ...(search && { search }) });
+      const res  = await fetch(`/api/admin/users?${params}`, { headers: { 'x-admin-password': adminPw } });
+      const data = await res.json();
+      renderUsers(data.users, data.pagination);
+    }
+
+    function renderUsers(users, pagination) {
+      const tbody = document.getElementById('usersBody');
+      const profMap = { job_holder:'চাকরিজীবী', student:'শিক্ষার্থী', business:'ব্যবসায়ী', freelancer:'ফ্রিল্যান্সার', other:'অন্যান্য' };
+      if (!users.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-gray-400">কোনো ব্যবহারকারী নেই।</td></tr>';
+        return;
+      }
+      tbody.innerHTML = users.map(u => `
+        <tr class="border-b border-gray-50">
+          <td class="py-3 pr-4 font-medium text-gray-900">${u.name}</td>
+          <td class="py-3 pr-4 text-gray-600">${u.phone}</td>
+          <td class="py-3 pr-4 text-gray-500">${profMap[u.profession] || u.profession}</td>
+          <td class="py-3 pr-4 text-income font-medium">৳${(u.thisMonth.income||0).toLocaleString('en-BD')}</td>
+          <td class="py-3 pr-4 text-expense font-medium">৳${(u.thisMonth.expense||0).toLocaleString('en-BD')}</td>
+          <td class="py-3 pr-4 font-medium ${u.thisMonth.balance>=0?'text-income':'text-expense'}">৳${(u.thisMonth.balance||0).toLocaleString('en-BD')}</td>
+          <td class="py-3 text-gray-500">${u.totalTransactions}</td>
+        </tr>
+      `).join('');
+      renderPagination(pagination);
+    }
+
+    function renderPagination(p) {
+      const div = document.getElementById('usersPagination');
+      if (!p || p.pages <= 1) { div.innerHTML=''; return; }
+      let html = '';
+      for (let i = 1; i <= p.pages; i++) {
+        html += `<button onclick="loadUsers(${i}, document.getElementById('searchInput').value)"
+          class="w-8 h-8 rounded-lg text-sm ${i===p.page?'bg-primary text-white':'bg-white border border-gray-200 text-gray-600 hover:border-primary'}">${i}</button>`;
+      }
+      div.innerHTML = html;
+    }
+
+    function searchUsers(val) {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => loadUsers(1, val), 400);
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-signups').classList.add('hidden');
+      document.getElementById('tab-users').classList.add('hidden');
+      document.getElementById(`tab-${name}`).classList.remove('hidden');
+    }
+
+    function exportCSV() {
+      if (!signupsData.length) return;
+      const rows = [['Email','Name','Date','Approved']].concat(
+        signupsData.map(s => [s.email, s.name||'', new Date(s.createdAt).toLocaleDateString(), s.approved])
+      );
+      const csv  = rows.map(r => r.join(',')).join('\n');
+      const link = document.createElement('a');
+      link.href  = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+      link.download = 'hisabi-beta-signups.csv';
+      link.click();
+    }
+
+    function logout() {
+      adminPw = '';
+      document.getElementById('dashboard').classList.add('hidden');
+      document.getElementById('loginGate').classList.remove('hidden');
+      document.getElementById('pwInput').value = '';
+    }
+  </script>
+</body>
+</html>

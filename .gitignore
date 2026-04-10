@@ -1,0 +1,70 @@
+# ─── Environment Variables ────────────────────────────────────────────────────
+.env
+.env.local
+.env.development
+.env.production
+.env.*.local
+
+# ─── Node / npm ───────────────────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+
+# ─── Backend ──────────────────────────────────────────────────────────────────
+backend/node_modules/
+backend/.env
+backend/logs/
+backend/*.log
+
+# ─── Mobile App ───────────────────────────────────────────────────────────────
+mobile-app/node_modules/
+mobile-app/.env
+mobile-app/.expo/
+mobile-app/dist/
+mobile-app/web-build/
+mobile-app/.expo-shared/
+
+# Expo / React Native build artifacts
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# Android
+mobile-app/android/
+mobile-app/.gradle/
+mobile-app/local.properties
+
+# iOS
+mobile-app/ios/
+mobile-app/Pods/
+
+# ─── OS / Editor ──────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ─── Logs ─────────────────────────────────────────────────────────────────────
+logs/
+*.log
+
+# ─── Misc ─────────────────────────────────────────────────────────────────────
+.cache/
+.temp/
+tmp/

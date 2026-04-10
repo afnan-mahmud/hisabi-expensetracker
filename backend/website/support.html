@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>সাপোর্ট — হিসাবি</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{primary:{DEFAULT:'#1D9E75',light:'#E1F5EE',dark:'#0F6E56'},expense:'#D85A30',income:'#1D9E75'}}}}</script>
+  <style>body{font-family:'Hind Siliguri','Inter',sans-serif;}</style>
+</head>
+<body class="bg-gray-50">
+  <nav class="bg-white border-b border-gray-100 px-6 py-4">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2 font-bold text-gray-900">
+        <span class="text-xl text-primary">৳</span> হিসাবি
+      </a>
+      <div class="flex gap-6 text-sm text-gray-500">
+        <a href="/privacy"       class="hover:text-primary">Privacy Policy</a>
+        <a href="/terms"         class="hover:text-primary">Terms</a>
+        <a href="/data-deletion" class="hover:text-primary">Data Deletion</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-5xl mx-auto px-4 py-12">
+
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <div class="w-16 h-16 bg-primary-light rounded-3xl flex items-center justify-center text-3xl mx-auto mb-4">🤝</div>
+      <h1 class="text-4xl font-bold text-gray-900 mb-3">আমরা সাহায্য করতে প্রস্তুত</h1>
+      <p class="text-lg text-gray-500">হিসাবি ব্যবহারে কোনো সমস্যা হলে নিচে দেখুন অথবা সরাসরি যোগাযোগ করুন।</p>
+    </div>
+
+    <!-- Contact cards -->
+    <div class="grid md:grid-cols-2 gap-6 mb-12">
+      <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+        <div class="text-3xl mb-4">📧</div>
+        <h2 class="text-xl font-bold text-gray-900 mb-2">ইমেইল সাপোর্ট</h2>
+        <p class="text-gray-500 mb-4 text-sm leading-relaxed">যেকোনো প্রশ্ন, সমস্যা বা পরামর্শের জন্য ইমেইল করুন। আমরা ৭ কার্যদিবসের মধ্যে উত্তর দেব।</p>
+        <a href="mailto:support@hisabi-expensetracker.xyz"
+          class="inline-flex items-center gap-2 bg-primary text-white px-5 py-3 rounded-xl font-semibold hover:bg-primary-dark transition-colors">
+          support@hisabi-expensetracker.xyz
+        </a>
+      </div>
+      <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+        <div class="text-3xl mb-4">🗑️</div>
+        <h2 class="text-xl font-bold text-gray-900 mb-2">অ্যাকাউন্ট মুছুন</h2>
+        <p class="text-gray-500 mb-4 text-sm leading-relaxed">আপনার সমস্ত ডেটা ও অ্যাকাউন্ট মুছে ফেলতে চাইলে আমাদের Data Deletion পেজ দেখুন।</p>
+        <a href="/data-deletion"
+          class="inline-flex items-center gap-2 bg-gray-100 text-gray-700 px-5 py-3 rounded-xl font-semibold hover:bg-gray-200 transition-colors">
+          ডেটা মুছুন →
+        </a>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 mb-8">
+      <h2 class="text-2xl font-bold text-gray-900 mb-8">সাধারণ প্রশ্নোত্তর (FAQ)</h2>
+      <div class="space-y-6">
+
+        <div class="border-b border-gray-100 pb-6">
+          <h3 class="font-bold text-gray-900 mb-2">হিসাবি কি বিনামূল্যে?</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">হ্যাঁ, হিসাবি সম্পূর্ণ বিনামূল্যে। Closed Testing এর পরেও মূল ফিচারগুলো বিনামূল্যেই থাকবে।</p>
+        </div>
+
+        <div class="border-b border-gray-100 pb-6">
+          <h3 class="font-bold text-gray-900 mb-2">আমার ডেটা কি নিরাপদ?</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">হ্যাঁ। আপনার পাসওয়ার্ড bcrypt দিয়ে hash করা থাকে। সব ডেটা HTTPS-এ এনক্রিপ্টেড ট্রান্সফার হয়। আমরা কখনো আপনার ডেটা তৃতীয় পক্ষের কাছে বিক্রি করি না।</p>
+        </div>
+
+        <div class="border-b border-gray-100 pb-6">
+          <h3 class="font-bold text-gray-900 mb-2">Closed Testing-এ কীভাবে যোগ দেব?</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">আমাদের <a href="/#beta" class="text-primary underline">হোমপেজে</a> আপনার ইমেইল দিন। আমরা আপনাকে Google Play-তে ইনভাইট পাঠাব। ইনভাইট পেলে Play Store-এ গিয়ে "হিসাবি" খুঁজে "Join the test" এ ক্লিক করুন এবং অ্যাপ ডাউনলোড করুন।</p>
+        </div>
+
+        <div class="border-b border-gray-100 pb-6">
+          <h3 class="font-bold text-gray-900 mb-2">পাসওয়ার্ড ভুলে গেছি — কী করব?</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">বর্তমানে অ্যাপে পাসওয়ার্ড reset এর ব্যবস্থা নেই। এই ক্ষেত্রে <a href="mailto:support@hisabi-expensetracker.xyz" class="text-primary underline">support@hisabi-expensetracker.xyz</a>-এ ইমেইল করুন আপনার ফোন নম্বর সহ। আমরা সাহায্য করব।</p>
+        </div>
+
+        <div class="border-b border-gray-100 pb-6">
+          <h3 class="font-bold text-gray-900 mb-2">অ্যাপ crash করছে / কাজ করছে না</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">প্রথমে অ্যাপটি force close করে আবার খুলুন। সমস্যা থাকলে অ্যাপ আনইন্সটল করে আবার ইন্সটল করুন। তারপরও সমস্যা হলে <a href="mailto:support@hisabi-expensetracker.xyz" class="text-primary underline">support@hisabi-expensetracker.xyz</a>-এ আপনার ডিভাইস মডেল ও Android version জানিয়ে ইমেইল করুন।</p>
+        </div>
+
+        <div class="border-b border-gray-100 pb-6">
+          <h3 class="font-bold text-gray-900 mb-2">লেনদেন কি অন্য ডিভাইসে দেখা যাবে?</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">হ্যাঁ। আপনার ডেটা cloud-এ সংরক্ষিত থাকে। একই ফোন নম্বর দিয়ে লগইন করলে যেকোনো ডিভাইসে আপনার সব তথ্য দেখতে পাবেন।</p>
+        </div>
+
+        <div class="border-b border-gray-100 pb-6">
+          <h3 class="font-bold text-gray-900 mb-2">Budget alert কেন আসছে না?</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Budget alert পেতে প্রথমে "বাজেট" ট্যাব থেকে প্রতিটি ক্যাটাগরির জন্য মাসিক সীমা নির্ধারণ করুন। তারপর সেই ক্যাটাগরিতে খরচ যোগ করলে ৮০% পৌঁছালে warning এবং ১০০% পেরোলে exceeded alert আসবে।</p>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-gray-900 mb-2">আমার অ্যাকাউন্ট ও সব ডেটা মুছতে চাই</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">আমাদের <a href="/data-deletion" class="text-primary underline">Data Deletion পেজ</a> দেখুন বা সরাসরি <a href="mailto:delete@hisabi-expensetracker.xyz" class="text-primary underline">delete@hisabi-expensetracker.xyz</a>-এ ইমেইল করুন।</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer contact -->
+    <div class="bg-primary-dark text-white rounded-2xl p-8 text-center">
+      <h2 class="text-2xl font-bold mb-3">এখনো সমস্যা হচ্ছে?</h2>
+      <p class="text-white/80 mb-6">আমাদের সাথে সরাসরি যোগাযোগ করুন। আমরা সাহায্য করতে সবসময় প্রস্তুত।</p>
+      <a href="mailto:support@hisabi-expensetracker.xyz"
+        class="inline-flex items-center gap-2 bg-white text-primary-dark font-bold px-6 py-3 rounded-xl hover:bg-gray-100 transition-colors">
+        📧 support@hisabi-expensetracker.xyz
+      </a>
+      <p class="mt-4 text-white/60 text-sm">আমরা ৭ কার্যদিবসের মধ্যে উত্তর দেব।</p>
+    </div>
+
+    <div class="mt-8 text-sm text-gray-400 text-center pb-8">
+      <div class="flex justify-center gap-6">
+        <a href="/">হোম</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms</a>
+        <a href="/data-deletion">Data Deletion</a>
+      </div>
+      <p class="mt-3">© 2025 হিসাবি Expense Tracker</p>
+    </div>
+
+  </div>
+</body>
+</html>

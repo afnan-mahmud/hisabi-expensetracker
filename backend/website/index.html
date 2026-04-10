@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>হিসাবি — আপনার টাকার স্মার্ট হিসাব</title>
+  <meta name="description" content="হিসাবি — বাংলাদেশের জন্য তৈরি সহজ ও স্মার্ট খরচের হিসাব অ্যাপ। আয়-ব্যয় ট্র্যাক করুন, বাজেট বানান, ঋণের হিসাব রাখুন।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:   { DEFAULT: '#1D9E75', light: '#E1F5EE', dark: '#0F6E56' },
+            expense:   '#D85A30',
+            income:    '#1D9E75',
+          },
+          fontFamily: { bn: ['Hind Siliguri', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Hind Siliguri', sans-serif; }
+    .gradient-hero { background: linear-gradient(135deg, #0F6E56 0%, #1D9E75 50%, #27c48f 100%); }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(29,158,117,0.15); }
+    .feature-card { transition: all 0.3s ease; }
+    .btn-primary { background: linear-gradient(135deg, #1D9E75, #0F6E56); transition: all 0.2s; }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(29,158,117,0.4); }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    .float { animation: float 3s ease-in-out infinite; }
+    .section-divider { border: none; border-top: 1px solid #e5e7eb; margin: 0; }
+  </style>
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- ── Navbar ── -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur border-b border-gray-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2">
+        <span class="text-2xl font-bold text-primary">৳</span>
+        <span class="text-xl font-bold text-gray-900">হিসাবি</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+        <a href="#features"  class="hover:text-primary transition-colors">ফিচার</a>
+        <a href="#how"       class="hover:text-primary transition-colors">কীভাবে কাজ করে</a>
+        <a href="#beta"      class="hover:text-primary transition-colors">বেটা টেস্টিং</a>
+        <a href="/support"   class="hover:text-primary transition-colors">সাপোর্ট</a>
+      </div>
+      <a href="#beta" class="btn-primary text-white px-5 py-2 rounded-full text-sm font-semibold shadow">
+        আর্লি অ্যাক্সেস পান
+      </a>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section class="gradient-hero pt-32 pb-24 px-4 text-white text-center relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-10 left-10 w-64 h-64 rounded-full bg-white blur-3xl"></div>
+      <div class="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-white blur-3xl"></div>
+    </div>
+    <div class="max-w-4xl mx-auto relative">
+      <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur px-4 py-2 rounded-full text-sm mb-6">
+        <span class="w-2 h-2 bg-green-300 rounded-full animate-pulse"></span>
+        Play Store-এ Closed Testing চলছে
+      </div>
+      <h1 class="text-5xl md:text-6xl font-bold leading-tight mb-6">
+        আপনার টাকার<br/>
+        <span class="text-yellow-300">স্মার্ট হিসাব</span>
+      </h1>
+      <p class="text-xl md:text-2xl text-white/85 mb-10 max-w-2xl mx-auto leading-relaxed">
+        বাংলাদেশের জন্য তৈরি সহজ খরচের হিসাব অ্যাপ।
+        আয়-ব্যয় ট্র্যাক করুন, বাজেট বানান, ঋণের হিসাব রাখুন।
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <a href="#beta" class="bg-white text-primary-dark font-bold px-8 py-4 rounded-2xl text-lg shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1">
+          বেটা টেস্টার হোন →
+        </a>
+        <a href="#features" class="border-2 border-white/50 text-white px-8 py-4 rounded-2xl text-lg hover:bg-white/10 transition-all">
+          ফিচার দেখুন
+        </a>
+      </div>
+      <!-- Phone mockup -->
+      <div class="mt-16 flex justify-center float">
+        <div class="w-52 h-96 bg-white/15 backdrop-blur rounded-[3rem] border-4 border-white/30 shadow-2xl flex items-center justify-center">
+          <div class="w-44 h-88 bg-white/10 rounded-[2.5rem] p-4 space-y-3">
+            <div class="h-4 bg-white/40 rounded-full w-3/4 mx-auto"></div>
+            <div class="h-16 bg-primary-dark/40 rounded-2xl"></div>
+            <div class="space-y-2">
+              <div class="h-3 bg-white/30 rounded-full"></div>
+              <div class="h-3 bg-white/30 rounded-full w-4/5"></div>
+              <div class="h-3 bg-white/30 rounded-full w-2/3"></div>
+            </div>
+            <div class="h-12 bg-yellow-400/30 rounded-2xl"></div>
+            <div class="h-12 bg-red-400/20 rounded-2xl"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Stats ── -->
+  <section class="bg-primary-light py-10 px-4">
+    <div class="max-w-4xl mx-auto grid grid-cols-3 gap-4 text-center">
+      <div>
+        <div class="text-3xl font-bold text-primary">১০০%</div>
+        <div class="text-sm text-gray-600 mt-1">বাংলাদেশে ফোকাসড</div>
+      </div>
+      <div>
+        <div class="text-3xl font-bold text-primary">বিনামূল্যে</div>
+        <div class="text-sm text-gray-600 mt-1">সম্পূর্ণ ফ্রি</div>
+      </div>
+      <div>
+        <div class="text-3xl font-bold text-primary">৬+</div>
+        <div class="text-sm text-gray-600 mt-1">স্মার্ট ফিচার</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Features ── -->
+  <section id="features" class="py-24 px-4 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-gray-900 mb-4">কী কী পাচ্ছেন?</h2>
+        <p class="text-lg text-gray-500 max-w-xl mx-auto">হিসাবি দিয়ে আপনার পুরো আর্থিক জীবন এক জায়গায় ম্যানেজ করুন</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Feature 1 -->
+        <div class="feature-card bg-white border border-gray-100 rounded-3xl p-8 shadow-sm">
+          <div class="w-14 h-14 bg-primary-light rounded-2xl flex items-center justify-center text-2xl mb-5">📊</div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">আয়-ব্যয় ট্র্যাকিং</h3>
+          <p class="text-gray-500 leading-relaxed">প্রতিটি লেনদেন রেকর্ড করুন। ক্যাশ, বিকাশ, ব্যাংক — যেকোনো মাধ্যমে। ক্যাটাগরি অনুযায়ী বিশ্লেষণ দেখুন।</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card bg-white border border-gray-100 rounded-3xl p-8 shadow-sm">
+          <div class="w-14 h-14 bg-yellow-50 rounded-2xl flex items-center justify-center text-2xl mb-5">📈</div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">রিপোর্ট ও গ্রাফ</h3>
+          <p class="text-gray-500 leading-relaxed">মাসিক, সাপ্তাহিক ও দৈনিক রিপোর্ট। Pie chart ও Line chart দিয়ে কোথায় কত খরচ হচ্ছে বুঝুন।</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card bg-white border border-gray-100 rounded-3xl p-8 shadow-sm">
+          <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-2xl mb-5">💼</div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">বাজেট ম্যানেজমেন্ট</h3>
+          <p class="text-gray-500 leading-relaxed">প্রতিটি ক্যাটাগরিতে মাসিক বাজেট সেট করুন। সীমা পার হলে সাথে সাথে সতর্কবার্তা পাবেন।</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-card bg-white border border-gray-100 rounded-3xl p-8 shadow-sm">
+          <div class="w-14 h-14 bg-red-50 rounded-2xl flex items-center justify-center text-2xl mb-5">🤝</div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">ঋণের হিসাব</h3>
+          <p class="text-gray-500 leading-relaxed">কাকে কত দিয়েছেন, কার কাছ থেকে কত নিয়েছেন। পরিশোধের progress track করুন।</p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="feature-card bg-white border border-gray-100 rounded-3xl p-8 shadow-sm">
+          <div class="w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center text-2xl mb-5">🎯</div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">বেতন অনুপাত বিশ্লেষণ</h3>
+          <p class="text-gray-500 leading-relaxed">৫০-৩০-২০ নিয়ম অনুযায়ী প্রয়োজন, চাহিদা ও সঞ্চয়ের লক্ষ্যমাত্রা নির্ধারণ করুন।</p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="feature-card bg-white border border-gray-100 rounded-3xl p-8 shadow-sm">
+          <div class="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center text-2xl mb-5">🔒</div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">নিরাপদ ও প্রাইভেট</h3>
+          <p class="text-gray-500 leading-relaxed">আপনার ডেটা এনক্রিপ্টেড। JWT + Secure storage ব্যবহার করে সর্বোচ্চ নিরাপত্তা।</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── How it works ── -->
+  <section id="how" class="py-24 px-4 bg-gray-50">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-gray-900 mb-4">কীভাবে কাজ করে?</h2>
+        <p class="text-lg text-gray-500">মাত্র ৩টি ধাপে শুরু করুন</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">১</div>
+          <h3 class="text-lg font-bold mb-2">অ্যাকাউন্ট তৈরি করুন</h3>
+          <p class="text-gray-500 text-sm">ফোন নম্বর দিয়ে মাত্র ৩০ সেকেন্ডে অ্যাকাউন্ট তৈরি করুন। কোনো ইমেইল লাগবে না।</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">২</div>
+          <h3 class="text-lg font-bold mb-2">লেনদেন যোগ করুন</h3>
+          <p class="text-gray-500 text-sm">প্রতিদিনের আয় ও খরচ যোগ করুন। ক্যাটাগরি, উৎস ও নোট সহ বিস্তারিত রাখুন।</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">৩</div>
+          <h3 class="text-lg font-bold mb-2">বিশ্লেষণ দেখুন</h3>
+          <p class="text-gray-500 text-sm">মাসিক রিপোর্ট ও গ্রাফ দেখুন। বুঝুন কোথায় বেশি খরচ হচ্ছে, কীভাবে সঞ্চয় বাড়াবেন।</p>
+        </div>
+      </div>
+      <!-- Connector line (desktop) -->
+      <div class="hidden md:flex items-center justify-center mt-4 -mt-44 pointer-events-none">
+        <div class="w-full border-t-2 border-dashed border-primary/30 mx-16"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Beta Signup ── -->
+  <section id="beta" class="py-24 px-4 gradient-hero text-white">
+    <div class="max-w-2xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur px-4 py-2 rounded-full text-sm mb-6">
+        🎉 সীমিত আসন বাকি আছে
+      </div>
+      <h2 class="text-4xl font-bold mb-4">বেটা টেস্টার হোন</h2>
+      <p class="text-xl text-white/85 mb-10 leading-relaxed">
+        হিসাবি এখন Play Store-এ ১৪ দিনের Closed Testing-এ আছে।
+        আপনার ইমেইল দিন — আমরা আপনাকে ইনভাইট পাঠাব।
+      </p>
+
+      <form id="betaForm" class="bg-white/15 backdrop-blur rounded-3xl p-8 border border-white/20">
+        <div class="space-y-4">
+          <input
+            id="betaName"
+            type="text"
+            placeholder="আপনার নাম (ঐচ্ছিক)"
+            class="w-full px-5 py-4 rounded-2xl bg-white/20 backdrop-blur text-white placeholder-white/60 border border-white/30 focus:outline-none focus:border-white text-lg"
+          />
+          <input
+            id="betaEmail"
+            type="email"
+            placeholder="আপনার ইমেইল দিন"
+            required
+            class="w-full px-5 py-4 rounded-2xl bg-white/20 backdrop-blur text-white placeholder-white/60 border border-white/30 focus:outline-none focus:border-white text-lg"
+          />
+          <button
+            type="submit"
+            id="betaBtn"
+            class="w-full bg-white text-primary-dark font-bold py-4 rounded-2xl text-lg hover:bg-yellow-50 transition-all shadow-xl"
+          >
+            ইনভাইট চাই →
+          </button>
+        </div>
+        <p id="betaMsg" class="mt-4 text-sm hidden"></p>
+        <p class="mt-4 text-sm text-white/60">
+          আমরা শুধু ইনভাইট পাঠাতে আপনার ইমেইল ব্যবহার করব। কোনো spam নয়।
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="bg-gray-900 text-gray-400 py-12 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-4 gap-8 mb-10">
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-2xl font-bold text-primary">৳</span>
+            <span class="text-xl font-bold text-white">হিসাবি</span>
+          </div>
+          <p class="text-sm leading-relaxed">বাংলাদেশের জন্য তৈরি স্মার্ট খরচের হিসাব অ্যাপ।</p>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">অ্যাপ</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#features" class="hover:text-primary transition-colors">ফিচার</a></li>
+            <li><a href="#how" class="hover:text-primary transition-colors">কীভাবে কাজ করে</a></li>
+            <li><a href="#beta" class="hover:text-primary transition-colors">বেটা টেস্টিং</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">আইনি</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/privacy"       class="hover:text-primary transition-colors">Privacy Policy</a></li>
+            <li><a href="/terms"         class="hover:text-primary transition-colors">Terms of Service</a></li>
+            <li><a href="/data-deletion" class="hover:text-primary transition-colors">Data Deletion</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">যোগাযোগ</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/support" class="hover:text-primary transition-colors">সাপোর্ট</a></li>
+            <li><a href="mailto:support@hisabi-expensetracker.xyz" class="hover:text-primary transition-colors">support@hisabi-expensetracker.xyz</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-gray-700 mb-6" />
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+        <p>© 2025 হিসাবি। সমস্ত অধিকার সংরক্ষিত।</p>
+        <div class="flex gap-6">
+          <a href="/privacy"       class="hover:text-primary transition-colors">Privacy Policy</a>
+          <a href="/terms"         class="hover:text-primary transition-colors">Terms</a>
+          <a href="/data-deletion" class="hover:text-primary transition-colors">Data Deletion</a>
+          <a href="/support"       class="hover:text-primary transition-colors">Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('betaForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn   = document.getElementById('betaBtn');
+      const msg   = document.getElementById('betaMsg');
+      const email = document.getElementById('betaEmail').value.trim();
+      const name  = document.getElementById('betaName').value.trim();
+
+      btn.disabled = true;
+      btn.textContent = 'পাঠানো হচ্ছে...';
+      msg.className = 'mt-4 text-sm hidden';
+
+      try {
+        const res  = await fetch('/api/website/beta-signup', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify({ email, name }),
+        });
+        const data = await res.json();
+
+        msg.textContent = data.message;
+        msg.className   = res.ok
+          ? 'mt-4 text-sm text-green-200 font-medium'
+          : 'mt-4 text-sm text-red-300 font-medium';
+
+        if (res.ok) {
+          document.getElementById('betaEmail').value = '';
+          document.getElementById('betaName').value  = '';
+          btn.textContent = '✅ নিবন্ধিত হয়েছে!';
+        } else {
+          btn.disabled    = false;
+          btn.textContent = 'ইনভাইট চাই →';
+        }
+      } catch {
+        msg.textContent = 'সংযোগে সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।';
+        msg.className   = 'mt-4 text-sm text-red-300';
+        btn.disabled    = false;
+        btn.textContent = 'ইনভাইট চাই →';
+      }
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
